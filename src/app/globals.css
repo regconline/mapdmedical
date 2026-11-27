@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-white text-brand-navy antialiased; font-feature-settings: "ss01", "cv11"; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight text-brand-navy; }
+  ::selection { @apply bg-brand-cyan/40; }
+  :focus-visible { @apply outline-none ring-2 ring-brand-blue ring-offset-2; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-semibold transition-all duration-200 active:scale-[0.97] disabled:opacity-60 disabled:pointer-events-none; }
+  .btn-primary { @apply btn bg-brand-blue text-white shadow-[0_8px_20px_-8px_rgba(21,101,216,0.6)] hover:bg-brand-blue-dark hover:-translate-y-0.5; }
+  .btn-accent { @apply btn bg-brand-cyan text-brand-navy shadow-[0_8px_20px_-8px_rgba(60,196,240,0.7)] hover:bg-[#62D0F4] hover:-translate-y-0.5; }
+  .btn-outline { @apply btn border border-brand-blue/25 bg-white text-brand-blue hover:border-brand-blue hover:bg-brand-light; }
+  .btn-ghost-light { @apply btn border border-white/30 text-white hover:bg-white/10; }
+  .eyebrow { @apply inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-blue; }
+  .eyebrow::before { content: ""; @apply h-[3px] w-6 rounded-full bg-brand-cyan; }
+  .section { @apply py-20 md:py-28; }
+  .h2 { @apply text-3xl font-semibold leading-tight md:text-[2.6rem]; }
+  .lead { @apply text-lg leading-relaxed text-slate-600; }
+  .card { @apply rounded-2xl border border-slate-100 bg-white shadow-card; }
+  .prose-article { @apply text-[17px] leading-[1.8] text-slate-700; }
+  .prose-article h2 { @apply mt-10 mb-3 text-2xl font-semibold; }
+  .prose-article h3 { @apply mt-8 mb-2 text-xl font-semibold; }
+  .prose-article p { @apply mb-5; }
+  .prose-article ul { @apply mb-6 list-disc space-y-2 pl-6 marker:text-brand-cyan; }
+  .prose-article strong { @apply font-semibold text-brand-navy; }
+  .legal h2 { @apply mt-10 mb-3 text-xl font-semibold; }
+  .legal p, .legal li { @apply text-slate-700 leading-relaxed; }
+  .legal p { @apply mb-4; }
+  .legal ul { @apply mb-5 list-disc space-y-1.5 pl-6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@keyframes loading { 0% { transform: translateX(-100%); } 100% { transform: translateX(200%); } }
+.ecg-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ecg 1.8s ease-in-out 0.6s forwards; }
+@keyframes ecg { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .ecg-draw { animation: none; stroke-dashoffset: 0; } }
